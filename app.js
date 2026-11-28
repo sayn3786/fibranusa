@@ -138,6 +138,13 @@ const PRODUCTS = [
   }
 ];
 
+/* ── Currency ──
+   All prices on this site are quoted in Singapore dollars.
+   money() keeps 2-decimal formatting and avoids float artefacts
+   (e.g. 45.21 * 3 rendering as 135.63000000000002). */
+const CURRENCY = "SGD";
+const money = n => `${CURRENCY} ${Number(n).toFixed(2)}`;
+
 const COLORS = [
   { name: "Natural", hex: "#C4895A", filter: "none", grad: "" },
   { name: "Black",   hex: "#2C2C2A", filter: "grayscale(100%) brightness(0.35)", grad: "grayscale(100%) brightness(0.35)" },
@@ -163,7 +170,7 @@ function renderCards() {
       <div class="prod-info">
         <div class="prod-row">
           <span class="prod-name">${p.name}</span>
-          <span class="prod-price">$${p.price}</span>
+          <span class="prod-price">${money(p.price)}</span>
         </div>
         <div class="prod-short">${p.short}</div>
         <div class="swatch-lbl">Color — <span id="color-lbl-${p.id}">Natural</span></div>
@@ -224,7 +231,7 @@ function renderModal() {
   document.getElementById("modal-badge").textContent = p.tag;
   document.getElementById("modal-badge").style.background = p.tagc;
   document.getElementById("modal-name").textContent = p.name;
-  document.getElementById("modal-price").innerHTML = `$${p.price} <span style="font-size:13px;color:#8B6343;font-family:sans-serif;font-weight:300;">/unit</span>`;
+  document.getElementById("modal-price").innerHTML = `${money(p.price)} <span style="font-size:13px;color:#8B6343;font-family:sans-serif;font-weight:300;">/unit</span>`;
   document.getElementById("modal-short").textContent = p.short;
   document.getElementById("modal-moq").textContent = p.moq;
   document.getElementById("modal-delivery").textContent = p.delivery;
@@ -385,13 +392,13 @@ function renderCartDrawer() {
             <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
           </div>
           <div style="display:flex;align-items:center;gap:10px;">
-            <span style="font-size:16px;font-weight:300;color:#C4895A;">$${item.price * item.qty}</span>
+            <span style="font-size:16px;font-weight:300;color:#C4895A;">${money(item.price * item.qty)}</span>
             <button onclick="removeItem(${idx})" style="background:none;border:none;font-size:14px;opacity:.6;color:#8B6343;">✕</button>
           </div>
         </div>
       </div>
     </div>`).join("");
-  document.getElementById("cart-total").textContent = "$" + total;
+  document.getElementById("cart-total").textContent = money(total);
   ftr.style.display = "block";
 }
 
@@ -415,7 +422,7 @@ function updateCartBadge() {
 function cartCheckout() {
   if (cart.length === 0) return;
   const itemLines = cart.map(i =>
-    `• ${i.name} (${i.color}) x${i.qty} — $${i.price * i.qty}`
+    `• ${i.name} (${i.color}) x${i.qty} — ${money(i.price * i.qty)}`
   ).join("\n");
   const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
   const msg = [
@@ -423,7 +430,7 @@ function cartCheckout() {
     "",
     itemLines,
     "",
-    `*Total: $${total}*`,
+    `*Total: ${money(total)}*`,
     "",
     "Please send me a quote with delivery details. Thank you!"
   ].join("\n");
