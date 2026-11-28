@@ -47,7 +47,7 @@ const PRODUCTS = [
   {
     id: "lc",
     name: "Everyday Impact Set",
-    price: 41.85,
+    price: 45.21,
     tag: "Premium",
     tagc: "#7A4E2D",
     short: "Perfect for executive gifts & premium clients",
