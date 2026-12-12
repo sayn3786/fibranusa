@@ -145,6 +145,14 @@ const PRODUCTS = [
 const CURRENCY = "SGD";
 const money = n => `${CURRENCY} ${Number(n).toFixed(2)}`;
 
+/* ── WhatsApp ──
+   Full international number, digits only, no "+" or separators.
+   Displayed on the page as +62 857-0762-5610.
+   If this does not exactly match a registered WhatsApp account,
+   wa.me shows an "invite to WhatsApp" page instead of a chat. */
+const WA_NUMBER = "6285707625610";
+const waLink = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
 const COLORS = [
   { name: "Natural", hex: "#C4895A", filter: "none", grad: "" },
   { name: "Black",   hex: "#2C2C2A", filter: "grayscale(100%) brightness(0.35)", grad: "grayscale(100%) brightness(0.35)" },
@@ -434,7 +442,7 @@ function cartCheckout() {
     "",
     "Please send me a quote with delivery details. Thank you!"
   ].join("\n");
-  window.open(`https://wa.me/628570762561?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  window.open(waLink(msg), "_blank", "noopener");
   closeCart();
 }
 
@@ -462,7 +470,7 @@ function submitForm(e) {
     message ? `\n*Message:*\n${message}` : null,
   ].filter(Boolean).join("\n");
 
-  const waUrl = `https://wa.me/628570762561?text=${encodeURIComponent(lines)}`;
+  const waUrl = waLink(lines);
   window.open(waUrl, "_blank", "noopener");
 
   document.getElementById("contact-form").style.display = "none";
