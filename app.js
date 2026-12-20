@@ -460,6 +460,7 @@ function submitForm(e) {
   const company = document.getElementById("f-company").value.trim();
   const email   = document.getElementById("f-email").value.trim();
   const message = document.getElementById("f-message").value.trim();
+  const source  = document.getElementById("f-source").value;
 
   const lines = [
     "Hello Fibranusa! 👋",
@@ -468,6 +469,7 @@ function submitForm(e) {
     company ? `*Company:* ${company}` : null,
     `*Email:* ${email}`,
     message ? `\n*Message:*\n${message}` : null,
+    `\n*Heard about us via:* ${source || "not given"}`,
   ].filter(Boolean).join("\n");
 
   const waUrl = waLink(lines);
@@ -536,6 +538,8 @@ const statsObserver = new IntersectionObserver(entries => {
 // ── Init ──
 document.addEventListener("DOMContentLoaded", () => {
   renderCards();
+  const yearEl = document.getElementById("footer-year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
   const statsEl = document.querySelector(".stats");
   if (statsEl) statsObserver.observe(statsEl);
 });
