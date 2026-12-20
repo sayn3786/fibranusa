@@ -6,6 +6,12 @@ body{font-family:'Georgia',serif;background:#F5EDE3;color:#2C1A0E;}
 button{cursor:pointer;}
 img{display:block;}
 
+/* ── Seasonal banner ── */
+.promo-bar{background:#B3261E;color:#F6EDDC;text-align:center;padding:10px 16px;font-family:sans-serif;font-size:13px;line-height:1.5;}
+.promo-bar strong{color:#E9C46A;font-weight:600;}
+.promo-link{background:none;border:none;color:#E9C46A;text-decoration:underline;font:inherit;margin-left:6px;padding:0;}
+.promo-bar.after{background:#2C1A0E;}
+
 /* ── Nav ── */
 nav{
   background:rgba(251,247,242,.97);

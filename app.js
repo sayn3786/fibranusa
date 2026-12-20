@@ -538,6 +538,13 @@ const statsObserver = new IntersectionObserver(entries => {
 // ── Init ──
 document.addEventListener("DOMContentLoaded", () => {
   renderCards();
+  // Seasonal banner: CNY until the end of Fri 22 Jan 2027 (Singapore time), then new-year gifts
+  const promo = document.getElementById("promo-bar");
+  if (promo && new Date() > new Date("2027-01-22T23:59:59+08:00")) {
+    promo.classList.add("after");
+    document.getElementById("promo-text").innerHTML = "<strong>Client and onboarding gifts for the new year.</strong> Minimum 5 to 10 units per set.";
+    document.getElementById("promo-link").textContent = "See gift sets";
+  }
   const yearEl = document.getElementById("footer-year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
   const statsEl = document.querySelector(".stats");
